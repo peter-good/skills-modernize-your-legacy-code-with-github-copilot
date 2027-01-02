@@ -46,7 +46,7 @@ Menu mappings:
 
 **Program:** `Operations`
 
-Purpose: Implement the account operations and communicate with `DataProgram`.
+Purpose: Implement the account operations and communicate with `DataProgram`. The program checks available funds before debiting, but does not otherwise validate entered amounts.
 
 Key functions:
 
@@ -87,7 +87,7 @@ The COBOL implementation defines the following observed rules:
 5. A rejected debit does not change the stored balance.
 6. There is no overdraft allowance or negative-balance handling.
 7. There is no interest, fee, account identifier, student identifier, or transaction history in the current implementation.
-8. Credit and debit amounts are expected to fit the `PIC 9(6)V99` numeric format. COBOL input behavior may differ for invalid or malformed numeric input.
+8. Credit and debit amounts use `PIC 9(6)V99`. The program does not explicitly validate entered amounts or prevent a credit from exceeding the field's capacity; malformed input behavior depends on the COBOL runtime.
 
 ## Operation flow
 
